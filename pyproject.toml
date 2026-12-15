@@ -1,0 +1,53 @@
+[project]
+name = "fast-foundation-stereo"
+version = "0.1.0"
+description = "pip/uv-installable wrapper around NVlabs/Fast-FoundationStereo (vendored as a git submodule)"
+readme = "README.md"
+license-files = ["src/fast_foundation_stereo/upstream/LICENSE.txt"]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.6",
+    "timm>=1.0",  # the pickled checkpoints reference timm.layers / timm.models.edgenext
+    "omegaconf",  # the pickled checkpoints carry an OmegaConf config
+    "numpy",
+    "pyyaml",
+    "opencv-python-headless",  # imported at module level by upstream Utils.py
+    "imageio",  # imported at module level by upstream Utils.py
+    "huggingface-hub",
+]
+
+[dependency-groups]
+dev = ["ruff", "pytest"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.10"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Ship only the upstream model code (core/, Utils.py, LICENSE.txt), not its assets, demos, scripts, C++ or docker files.
+source-exclude = [
+    "src/fast_foundation_stereo/upstream/assets",
+    "src/fast_foundation_stereo/upstream/cpp",
+    "src/fast_foundation_stereo/upstream/demo_data",
+    "src/fast_foundation_stereo/upstream/docker",
+    "src/fast_foundation_stereo/upstream/output_docker",
+    "src/fast_foundation_stereo/upstream/scripts",
+    "src/fast_foundation_stereo/upstream/weights",
+    "src/fast_foundation_stereo/upstream/.git",
+    "src/fast_foundation_stereo/upstream/.gitignore",
+]
+wheel-exclude = [
+    "src/fast_foundation_stereo/upstream/assets",
+    "src/fast_foundation_stereo/upstream/cpp",
+    "src/fast_foundation_stereo/upstream/demo_data",
+    "src/fast_foundation_stereo/upstream/docker",
+    "src/fast_foundation_stereo/upstream/output_docker",
+    "src/fast_foundation_stereo/upstream/scripts",
+    "src/fast_foundation_stereo/upstream/weights",
+    "src/fast_foundation_stereo/upstream/.git",
+    "src/fast_foundation_stereo/upstream/.gitignore",
+]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["src/fast_foundation_stereo/upstream"]

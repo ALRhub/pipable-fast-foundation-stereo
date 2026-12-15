@@ -1,0 +1,3 @@
+[submodule "src/fast_foundation_stereo/upstream"]
+	path = src/fast_foundation_stereo/upstream
+	url = https://github.com/NVlabs/Fast-FoundationStereo
